@@ -23,12 +23,16 @@
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
+<div id="ghost" aria-hidden="true"></div>
+<div id="frame" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="scale" aria-hidden="true"><p><output id="scaleValue"></output><span id="scaleTimes"></span></p><div class="ruler"><i id="scaleDot"></i></div><div class="units"><span>m</span><span>cm</span><span>mm</span><span>µm</span><span>nm</span><span>Å</span></div></div>
 <div id="tags" aria-hidden="true"></div>
 <div id="tip" role="status" hidden></div>
 <p id="hint" data-t="alive"></p>
 <header id="top">
   <a class="mark" href="#hero">Risetku</a>
-  <nav><a href="#trpv1"></a><a href="#lab"></a><a href="#results"></a><a href="#sources"></a></nav>
+  <nav><a href="#body"></a><a href="#lab"></a><a href="#results"></a><a href="#sources"></a></nav>
   <div id="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="id">ID</button></div>
 </header>
 <ol id="ladder" aria-label="Scale ladder"></ol>
@@ -39,7 +43,7 @@
       <h1 data-t="heroTitle">One gram, <em>taken apart</em></h1>
       <div class="after">
         <p data-t="heroBody"></p>
-        <p class="actions"><a class="button solid" href="#trpv1" data-t="heroStart"></a><a class="button" href="#lab" data-t="heroLab"></a></p>
+        <p class="actions"><a class="button solid" href="#body" data-t="heroStart"></a><a class="button" href="#lab" data-t="heroLab"></a></p>
         <p class="source" data-t="heroNote"></p>
       </div>
     </div>
@@ -50,7 +54,7 @@
       <h2 data-t="labTitle"></h2>
       <p class="body" data-t="labBody"></p>
       <label><span data-t="outcome"></span><select id="outcome"></select></label>
-      <label><span><span data-t="size"></span> <output id="sizeOut">150</output></span><input id="size" type="range" min="30" max="600" step="10" value="150"></label>
+      <label><span><span data-t="women"></span> <output id="sizeOut">150</output></span><input id="size" type="range" min="30" max="600" step="10" value="150"></label>
       <div class="row"><label><span data-t="seed"></span><input id="seed" type="number" min="1" value="7"></label><button id="run" type="button" class="button solid" data-t="run"></button></div>
       <div class="arms" aria-live="polite"><p class="arm"><b></b><output></output></p><p class="arm"><b></b><output></output></p></div>
       <dl class="verdict"><div><dt data-t="rr"></dt><dd id="rr"></dd></div><div><dt data-t="band"></dt><dd id="band"></dd></div><div><dt data-t="observed"></dt><dd id="obs"></dd></div></dl>
@@ -70,6 +74,7 @@
       <h2 data-t="refTitle"></h2>
       <p class="actions"><a class="button" href="https://github.com/sharing-123/risetku-erac" data-t="code"></a><a class="button" href="https://colab.research.google.com/github/sharing-123/risetku-erac/blob/main/erac.ipynb" data-t="colab"></a></p>
       <ol id="refs"></ol>
+      <p class="source" data-t="credit"></p>
     </section>
   </div>
 </main>

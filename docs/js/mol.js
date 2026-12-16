@@ -70,10 +70,12 @@ const halo = new THREE.MeshBasicMaterial({ color: 0xffdf9a, transparent: true, o
 
 export function ballAndStick(mol) {
   const group = new THREE.Group();
+  const own = Object.fromEntries(Object.entries(skins).map(([k, m]) => [k, m.clone()]));
+  const rodSkin = platinum.clone(), goldSkin = gold.clone(), sparkSkin = spark.clone(), haloSkin = halo.clone();
   const base = mol.atoms.map(a => a.p.clone());
   const size = mol.atoms.map(a => (ELEMENTS[a.el] || ELEMENTS.C).r * 1.18);
   const atoms = mol.atoms.map((a, i) => {
-    const mesh = new THREE.Mesh(sphere, skins[a.el] || skins.C);
+    const mesh = new THREE.Mesh(sphere, own[a.el] || own.C);
     mesh.userData = { atom: i };
     group.add(mesh);
     return mesh;
@@ -83,11 +85,11 @@ export function ballAndStick(mol) {
     const holder = new THREE.Group();
     const count = Math.min(b.order, 2);
     for (let k = 0; k < count; k++) {
-      const stick = new THREE.Mesh(rod, platinum);
+      const stick = new THREE.Mesh(rod, rodSkin);
       stick.scale.set(0.06, 1, 0.06);
       stick.position.x = count === 1 ? 0 : (k ? 0.11 : -0.11);
       holder.add(stick);
-      const e = new THREE.Mesh(sphere, spark);
+      const e = new THREE.Mesh(sphere, sparkSkin);
       e.scale.setScalar(0.055);
       electrons.push({ mesh: e, bond: bi, offset: (bi * 0.37 + k * 0.5) % 1, x: stick.position.x });
       group.add(e);
@@ -95,17 +97,32 @@ export function ballAndStick(mol) {
     group.add(holder);
     return holder;
   });
-  const aura = new THREE.Mesh(sphere, halo);
+  const aura = new THREE.Mesh(sphere, haloSkin);
   aura.visible = false;
   group.add(aura);
   mol.bonds.forEach(b => { b.rest = base[b.a].distanceTo(base[b.b]); });
-  let wave = null, hover = -1;
+  let wave = null, hover = -1, held = -1, last = 0;
+  const off = mol.atoms.map(() => new THREE.Vector3()), vel = mol.atoms.map(() => new THREE.Vector3()), want = new THREE.Vector3(), pull = new THREE.Vector3();
   const dir = new THREE.Vector3();
+  const physics = dt => {
+    for (const b of mol.bonds) {
+      pull.subVectors(off[b.b], off[b.a]).multiplyScalar(130 * dt);
+      vel[b.a].add(pull); vel[b.b].sub(pull);
+    }
+    off.forEach((o, i) => {
+      if (i === held) { o.lerp(want, 0.5); vel[i].set(0, 0, 0); return; }
+      vel[i].addScaledVector(o, -28 * dt).multiplyScalar(1 - 4.2 * dt);
+      o.addScaledVector(vel[i], dt);
+    });
+  };
   const live = (t, still) => {
     const age = wave ? t - wave.born : 9;
+    let dt = Math.min(0.1, Math.max(0, t - last));
+    last = t;
+    for (; dt > 0; dt -= 1 / 90) physics(Math.min(dt, 1 / 90));
     const near = hover < 0 ? [] : neighbours(mol, hover);
     atoms.forEach((m, i) => {
-      m.position.copy(base[i]);
+      m.position.copy(base[i]).add(off[i]);
       if (!still) {
         const amp = mol.atoms[i].el === 'H' ? 0.07 : 0.028;
         m.position.x += Math.sin(t * 2.1 + i * 1.7) * amp;
@@ -123,7 +140,7 @@ export function ballAndStick(mol) {
       bonds[i].quaternion.setFromUnitVectors(UP, dir.normalize());
       const lit = (b.a === hover || b.b === hover) ? 2.1 : 1;
       bonds[i].children.forEach(s => { s.scale.set(0.06 * lit, len, 0.06 * lit); });
-      bonds[i].visible = len < b.rest * 1.45;
+      bonds[i].visible = len < b.rest * 1.45 || held >= 0 || off[b.a].lengthSq() + off[b.b].lengthSq() > 0.01;
     });
     electrons.forEach(e => {
       const holder = bonds[e.bond], f = (t * 0.55 + e.offset) % 1;
@@ -142,9 +159,14 @@ export function ballAndStick(mol) {
     }
     wave = { born: t, depth };
   };
-  const mark = bond => bonds[mol.bonds.indexOf(bond)].children.forEach(s => { s.material = gold; });
+  const mark = bond => bonds[mol.bonds.indexOf(bond)].children.forEach(s => { s.material = goldSkin; });
   live(0, true);
-  return { group, atoms, base, bonds, mol, live, pulse, mark, setHover: i => { hover = i; } };
+  return {
+    group, atoms, base, bonds, mol, live, pulse, mark, setHover: i => { hover = i; },
+    grab: i => { held = i; want.copy(off[i]); },
+    drag: local => { want.subVectors(local, base[held]).clampLength(0, 4); },
+    release: () => { held = -1; },
+  };
 }
 
 export async function protein(id, chains, tones) {

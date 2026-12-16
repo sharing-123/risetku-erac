@@ -1,0 +1,2 @@
+Anatomy models: HuBMAP Human Reference Atlas 3D Reference Objects (Visible Human Female; Allen female brain), CC BY 4.0, simplified, compressed and recoloured.
+https://humanatlas.io/3d-reference-library

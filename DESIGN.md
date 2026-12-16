@@ -11,3 +11,7 @@ Motion: one scene, scroll is a pure reversible function, the object answers the 
 Banned: gradient text, glows on chrome, emoji, metric tiles in the hero, kickers above headings.
 
 Truth on screen: the trial measured no molecules. Proteins are published rat or human structures. Lengths are computed from the coordinates that are drawn.
+
+## Continuous zoom
+
+One descent: body, liver, brain, neuron, synapse, proteins, molecules, atoms, carbon, then the reactions. Each rung grows out of a point inside the one before (zoom factor 7). Text alternates sides and the camera swings with it. A gold scale ruler and magnification readout stay on screen. Anatomy is HuBMAP HRA (CC BY 4.0); neuron, synapse and carbon are schematic and labelled as such.

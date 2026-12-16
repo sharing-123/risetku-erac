@@ -18,7 +18,7 @@ const T = () => TEXT[lang];
 const num = (x, d = 2) => x.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 $('#journey').innerHTML = CHAPTERS.map((c, i) => `
-  <section class="chapter" id="${c.id}" data-i="${i}">
+  <section class="chapter ${i % 2 ? 'right' : 'left'}" id="${c.id}" data-i="${i}">
     <article class="panel">
       <h2></h2><p class="body"></p>
       <div class="link"><h3></h3><p></p></div>
@@ -30,13 +30,20 @@ $('#ladder').innerHTML = CHAPTERS.map(c => `<li><a href="#${c.id}"><span></span>
 function ledger(i) {
   const c = CHAPTERS[i], f = facts[i], t = T();
   if (c.id === 'meet') return;
-  const rows = [[t.mass, c.mass]];
+  const rows = [[t.size, measure(c.size)]];
+  if (c.mass) rows.push([t.mass, c.mass]);
   if (c.formula) rows.push([t.formula, c.formula.replace(/\d+/g, '<sub>$&</sub>')]);
   if (f) {
     if (f.span) rows.push([t.span, `${num(f.span, 1)} Å`]);
-    if (f.count > 5) rows.push([i < 3 ? t.residues : t.atoms, f.count]);
+    if (f.count > 5) rows.push([['trpv1', 'faah', 'cb1'].includes(c.id) ? t.residues : t.atoms, f.count]);
   }
   $(`#${c.id} dl`).innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') + (f === undefined ? `<div class="wait">${t.loading}</div>` : f === null ? `<div class="wait">${t.failed}</div>` : '');
+}
+
+function measure(m) {
+  const [k, unit] = [[1, 'm'], [1e-2, 'cm'], [1e-3, 'mm'], [1e-6, 'µm'], [1e-9, 'nm'], [1e-12, 'pm']].find(([k]) => m >= k * 0.999) || [1e-12, 'pm'];
+  const v = m / k;
+  return `${num(v, v < 10 ? 1 : 0)} ${unit}`;
 }
 
 const short = id => T().ch[id][0].split(',')[0].replace(/<[^>]+>/g, '');
@@ -131,6 +138,20 @@ function labels(list) {
   });
 }
 
+const ghost = $('#ghost'), dot = $('#scaleDot'), cursor = $('#cursor');
+let shownSize = '';
+function scale(m) {
+  const value = measure(m), key = value + lang;
+  if (key === shownSize) return;
+  shownSize = key;
+  $('#scaleValue').textContent = value;
+  $('#scaleTimes').textContent = `${Math.round(1.6 / m).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')}× ${T().closer}`;
+  dot.style.transform = `translateX(${gsap.utils.clamp(0, 100, ((0.204 - Math.log10(m)) / 10.204) * 100)}%)`;
+}
+
+const pointer = { x: -99, y: -99, at: { x: -99, y: -99 } };
+if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; });
+
 const tip = $('#tip');
 function hover(h, at) {
   tip.hidden = !h || !at;
@@ -150,7 +171,7 @@ function hover(h, at) {
 }
 
 try {
-  world = createWorld($('#world'), { onHover: hover, onLabels: labels, onStatus: (i, set) => { facts[i] = set ? set.facts : null; ledger(i); if (i === 0) $('#loading').textContent = set ? '' : T().failed; if (i === 0 && set) $('#loading').removeAttribute('data-t'); } });
+  world = createWorld($('#world'), { onScale: scale, onHover: hover, onLabels: labels, onStatus: (i, set) => { facts[i] = set ? set.facts ?? {} : null; ledger(i); if (i === 0) $('#loading').textContent = set ? '' : T().failed; if (i === 0 && set) $('#loading').removeAttribute('data-t'); } });
   run();
 } catch {
   document.body.classList.add('flat');
@@ -175,6 +196,22 @@ function tick() {
   document.body.classList.toggle('deep', y > journey.offsetTop - h * 0.5 && !past && inLab < 0.3);
   const current = Math.floor(s);
   $$('#ladder li').forEach((li, i) => li.classList.toggle('on', i === current));
+  sections.forEach(el => {
+    const u = (y + h * 0.5 - el.offsetTop) / el.offsetHeight;
+    if (u < -0.5 || u > 1.5) return;
+    const e = reduced ? '1' : gsap.utils.clamp(0, 1, Math.min((u - 0.02) / 0.2, (0.98 - u) / 0.16)).toFixed(3);
+    if (el.dataset.e !== e) { el.dataset.e = e; el.style.setProperty('--e', e); }
+  });
+  const here = sections[current];
+  if (here) {
+    const name = short(here.id);
+    if (ghost.textContent !== name) ghost.textContent = name;
+    const u = s - current, dir = current % 2 ? -1 : 1;
+    ghost.style.transform = `translate3d(calc(-50% + ${(reduced ? 0 : (0.5 - u) * 36 * dir).toFixed(2)}vw), 0, 0)`;
+  }
+  pointer.at.x += (pointer.x - pointer.at.x) * 0.2;
+  pointer.at.y += (pointer.y - pointer.at.y) * 0.2;
+  cursor.style.transform = `translate(${pointer.at.x}px, ${pointer.at.y}px)`;
   if (world && !past && !document.hidden) world.frame(pos, inLab, now / 1000, dt);
   else { labels([]); tip.hidden = true; }
 }
@@ -194,6 +231,6 @@ document.fonts.ready.then(() => {
 });
 $('#meet').addEventListener('click', e => {
   const b = e.target.closest('[data-s]');
-  if (b) window.__go('meet', 0.14 + [0.1, 0.3, 0.56, 0.97][+b.dataset.s] * 0.66);
+  if (b) window.__go('meet', 0.3 + [0.1, 0.28, 0.52, 0.97][+b.dataset.s] * 0.6);
 });
 window.__go = (id, t = 0.5) => { const el = document.getElementById(id); lenis.scrollTo(el.offsetTop + el.offsetHeight * t - innerHeight * 0.5, { immediate: true, force: true }); };

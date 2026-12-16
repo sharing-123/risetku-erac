@@ -1,5 +1,5 @@
 <p align="center"><a href="https://sharing-123.github.io/risetku-erac/"><img src="assets/webgl_hero.webp" width="100%" alt="WebGL model of paracetamol built from 300 spheres"></a></p>
-<p align="center"><sub><strong><a href="https://sharing-123.github.io/risetku-erac/">Enter the interactive 3D experience</a></strong> · walk from the TRPV1 channel down to single atoms, watch the molecules react, and replay the trial</sub></p>
+<p align="center"><sub><strong><a href="https://sharing-123.github.io/risetku-erac/">Enter the interactive 3D experience</a></strong> · zoom from the whole body down to a single carbon atom, pull the molecules apart, watch them react, and replay the trial<br>Anatomy: HuBMAP Human Reference Atlas 3D Reference Objects, CC BY 4.0, simplified and recoloured</sub></p>
 
 <p align="center">
   <a href="https://sharing-123.github.io/risetku-erac/"><img src="https://img.shields.io/badge/Live_3D-WebGL_experience-58b4ff?style=for-the-badge&labelColor=0b1220" alt="Live 3D WebGL experience"></a>
