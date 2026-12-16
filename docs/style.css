@@ -82,7 +82,9 @@ body.deep #ladder { opacity: 1; visibility: visible; }
 #tags span { position: absolute; left: 0; top: 0; margin: -44px 0 0 26px; padding: 4px 0 4px 12px; border-left: 1px solid var(--brass); font: italic 300 .95rem/1.2 var(--display); white-space: nowrap; text-shadow: 0 1px 8px #000; }
 #tags small { display: block; font: 400 .72rem var(--body); color: var(--muted); font-variant-numeric: tabular-nums; }
 body:not(.deep):not(.inlab) #tags { visibility: hidden; }
-.inlab #tags span { margin: 0 0 0 -40px; }
+.inlab #tags span { margin: 0 0 0 -40px; font-size: 1.5rem; }
+.inlab #tags small { font-size: .92rem; color: var(--ivory); }
+@media (max-width: 860px) { .inlab #tags span { font-size: 1rem; } .inlab #tags small { font-size: .74rem; } }
 #meet { height: 440vh; }
 .steps { list-style: none; display: grid; gap: 2px; counter-reset: s; }
 .steps button { display: grid; width: 100%; text-align: left; gap: 2px; padding: 8px 0 8px 16px; min-height: 44px; background: none; border: 0; border-left: 2px solid var(--line); color: var(--muted); font: 400 .8rem/1.45 var(--body); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease); }

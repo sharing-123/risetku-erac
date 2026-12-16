@@ -31,7 +31,7 @@ export function replay({ set, size, seed }) {
 export function field() {
   const group = new THREE.Group();
   group.visible = false;
-  const bead = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 24, 16), new THREE.MeshPhysicalMaterial({ metalness: 0.55, roughness: 0.1, clearcoat: 1, iridescence: 0.5 }), 1200);
+  const bead = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 24, 16), new THREE.MeshPhysicalMaterial({ metalness: 0.55, roughness: 0.1, clearcoat: 1, iridescence: 0.5 }), 1200);
   bead.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   bead.frustumCulled = false;
   bead.count = 0;
@@ -53,7 +53,7 @@ export function field() {
   compound(1983).then(() => Promise.all([0, 1, 2, 3, 4].map(() => compound(1983)))).then(mols => {
     infusion = mols.map(mol => {
       const view = ballAndStick(mol);
-      view.group.scale.setScalar(0.2);
+      view.group.scale.setScalar(0.27);
       group.add(view.group);
       return view;
     });
@@ -67,7 +67,7 @@ export function field() {
     group, bead,
     load(result, done, tick) {
       size = result.size;
-      const cols = Math.ceil(Math.sqrt(size * 0.75));
+      const cols = Math.ceil(Math.sqrt(size * 0.55));
       const gap = Math.min(0.55, 7 / cols);
       depth = Math.ceil(size / cols) * gap;
       spots = result.flags.flatMap((arm, side) => arm.map((hit, i) => ({
@@ -88,12 +88,12 @@ export function field() {
       return found ? found.instanceId : null;
     },
     anchors: () => [0, 1].map(arm => ({ arm, rate: seen[arm] / size, pos: new THREE.Vector3(arm ? 3.2 : -3.2, 0, depth / 2 + 1.6) })),
-    update(presence, t, dt, portrait) {
+    update(presence, t, dt, scale) {
       clock = t;
       group.visible = presence > 0.01;
       if (!group.visible || !spots.length) return;
       group.position.y = (presence - 1) * 6;
-      group.scale.setScalar(portrait ? 0.54 : 0.72);
+      group.scale.setScalar(scale);
       progress = Math.min(1, progress + dt / 3.4);
       const x = -9 + progress * 18;
       seen = [0, 0];

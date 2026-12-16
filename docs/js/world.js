@@ -108,7 +108,8 @@ export function createWorld(canvas, { onLabels, onStatus, onHover, onScale }) {
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.6, 0.82));
   composer.addPass(new OutputPass());
 
-  let width = 1, height = 1;
+  let width = 1, height = 1, edge = 0;
+  const board = document.querySelector('#lab .console');
   const resize = () => {
     width = innerWidth; height = innerHeight;
     renderer.setPixelRatio(ratio);
@@ -116,6 +117,7 @@ export function createWorld(canvas, { onLabels, onStatus, onHover, onScale }) {
     composer.setPixelRatio(ratio);
     composer.setSize(width, height);
     camera.aspect = width / height;
+    edge = width / height < 0.9 || !board ? 0 : board.offsetLeft + board.offsetWidth + 24;
   };
   addEventListener('resize', resize);
   resize();
@@ -240,18 +242,19 @@ export function createWorld(canvas, { onLabels, onStatus, onHover, onScale }) {
       if (pinned && t < pinned.until && lab > 0.9 && !hit) onHover(pinned.h, pinned.at);
       else onHover(grabbed || hit, aim);
 
-      trial.update(lab, t, dt, portrait);
       trial.group.rotation.y = Math.sin(drag.x) * 0.55 + (reduced ? 0 : Math.sin(t * 0.17) * 0.07);
 
       const c = s - 0.5, i0 = Math.floor(c), f = smooth(c - i0, 0.2, 0.8);
-      const swing = lerp(lerp(side(i0), side(i0 + 1), f), -1, lab);
+      const swing = lerp(side(i0), side(i0 + 1), f);
       const arc = reduced ? 0 : Math.sin(Math.PI * f) * (1 - lab);
       const dist = portrait ? 34 - lab * 2 : (22 + lab * 3) * Math.max(1, 1.6 / (width / height)) ** 1.5;
       const lean = reduced || coarse ? 0 : 1;
-      camera.position.set(arc * swing * 3 + look.x * 3 * lean, arc * 1.6 + lab * 8.5 - look.y * 2 * lean, dist);
+      camera.position.set(arc * swing * 3 + look.x * 3 * lean, arc * 1.6 + lab * 13 - look.y * 2 * lean, dist);
       camera.lookAt(0, lab * 0.8, 0);
-      const ox = portrait ? 0 : width * 0.19 * swing, oy = portrait ? height * 0.2 : 0;
+      const ox = portrait ? 0 : lerp(width * 0.19 * swing, -edge / 2, lab), oy = portrait ? height * 0.2 : 0;
       camera.setViewOffset(width, height, ox, oy, width, height);
+      const pixels = height / (2 * Math.hypot(dist, 12) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+      trial.update(lab, t, dt, Math.min(1.5, (width - edge - (portrait ? 16 : 64)) / (13.4 * pixels), height * (portrait ? 0.4 : 0.68) / (9.5 * pixels)));
 
       dial.visible = lab < 0.5;
       rings.forEach((ring, i) => {
