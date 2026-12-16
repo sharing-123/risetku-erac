@@ -1,6 +1,8 @@
-<p align="center"><img src="assets/molecule3d.webp" width="100%" alt="Rotating three dimensional model of paracetamol beside the study title"></p>
+<p align="center"><a href="https://sharing-123.github.io/risetku-erac/"><img src="assets/webgl_hero.webp" width="100%" alt="WebGL model of paracetamol built from 300 spheres"></a></p>
+<p align="center"><sub><strong><a href="https://sharing-123.github.io/risetku-erac/">Enter the interactive 3D experience</a></strong> · the spheres reshape as you scroll</sub></p>
 
 <p align="center">
+  <a href="https://sharing-123.github.io/risetku-erac/"><img src="https://img.shields.io/badge/Live_3D-WebGL_experience-58b4ff?style=for-the-badge&labelColor=0b1220" alt="Live 3D WebGL experience"></a>
   <a href="https://colab.research.google.com/github/sharing-123/risetku-erac/blob/main/erac.ipynb"><img src="https://img.shields.io/badge/Google_Colab-Run_the_notebook-f08a4b?style=for-the-badge&labelColor=0b1220" alt="Google Colab Run the notebook"></a>
   <a href="#participants-and-methods"><img src="https://img.shields.io/badge/Participants-300_women-4ea3e0?style=for-the-badge&labelColor=0b1220" alt="Participants 300 women"></a>
   <a href="#participants-and-methods"><img src="https://img.shields.io/badge/Design-Randomized_trial-4ea3e0?style=for-the-badge&labelColor=0b1220" alt="Design Randomized trial"></a>
@@ -42,7 +44,13 @@
 
 ## Results
 
-<p align="center"><img src="assets/outcome3d.webp" width="92%" alt="Rotating three dimensional bar chart of Wrench grades by group"></p>
+<p align="center"><img src="assets/stats.svg" width="100%" alt="300 women, 7.3% against 38.3%, risk ratio 0.19"></p>
+
+<p align="center"><a href="https://sharing-123.github.io/risetku-erac/#cohort"><img src="assets/webgl_cohort.webp" width="100%" alt="One sphere per woman, shivering spheres tremble in orange"></a></p>
+<p align="center"><sub><em>One sphere per woman. Orange spheres recorded shivering.</em></sub></p>
+
+<p align="center"><a href="https://sharing-123.github.io/risetku-erac/#grades"><img src="assets/webgl_grades.webp" width="100%" alt="Spheres stacked by Wrench grade"></a></p>
+<p align="center"><sub><em>The same women stacked by highest Wrench grade.</em></sub></p>
 
 | Outcome | Paracetamol | Control | Risk ratio (95% CI) | Risk difference, points (95% CI) |
 |---|---|---|---|---|
@@ -52,6 +60,8 @@
 
 <p align="center"><img src="results/figures/Figure2_grades.png" width="80%" alt="Highest recorded Wrench grade by group"></p>
 <p align="center"><sub><em>Highest recorded Wrench grade by group</em></sub></p>
+
+<p align="center"><a href="https://sharing-123.github.io/risetku-erac/#vitals"><img src="assets/webgl_vitals.webp" width="100%" alt="Recorded vital sign trajectories in three dimensions"></a></p>
 
 <p align="center"><img src="results/figures/Figure3_haemodynamics.png" width="80%" alt="Recorded blood pressure and heart rate, shown descriptively"></p>
 <p align="center"><sub><em>Recorded blood pressure and heart rate, shown descriptively</em></sub></p>
@@ -108,13 +118,14 @@ Choose **Run all** and upload `data parasetamol jurnal.xlsx` when asked. The dat
 pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute --inplace erac.ipynb
 python src/build_assets.py
-python src/build_assets_3d.py
+python src/capture_webgl.py
 ```
 
 | Path | Content |
 |---|---|
 | [erac.ipynb](erac.ipynb) | Executed notebook from data loading to export |
-| [src/](src) | Builders for the 3D model and animations |
+| [docs/](docs) | Source of the WebGL site in three.js |
+| [src/](src) | 3D model builder and WebGL recorder |
 | [results/figures/](results/figures) | High resolution figures |
 | [results/tables/](results/tables) | Aggregate tables |
 | [assets/](assets) | 3D molecule you can rotate on GitHub and animations |
