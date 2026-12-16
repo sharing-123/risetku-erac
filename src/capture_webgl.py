@@ -36,7 +36,6 @@ with sync_playwright() as p:
             page.evaluate(f"window.renderFrame({k / frames})")
             images.append(Image.open(io.BytesIO(page.screenshot(type="png"))).convert("RGB"))
         images[0].save(assets / f"webgl_{name}.webp", save_all=True, append_images=images[1:], duration=75, loop=0, quality=80, method=4)
-        images[5].save(root / "work2" / f"cap_{name}.png")
         page.close()
         print(name, (assets / f"webgl_{name}.webp").stat().st_size // 1024, "kB")
     print("errors", errors[:5])
