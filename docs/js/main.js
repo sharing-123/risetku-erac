@@ -150,7 +150,7 @@ function hover(h, at) {
 }
 
 try {
-  world = createWorld($('#world'), { onHover: hover, onLabels: labels, onStatus: (i, set) => { facts[i] = set ? set.facts : null; ledger(i); } });
+  world = createWorld($('#world'), { onHover: hover, onLabels: labels, onStatus: (i, set) => { facts[i] = set ? set.facts : null; ledger(i); if (i === 0) $('#loading').textContent = set ? '' : T().failed; if (i === 0 && set) $('#loading').removeAttribute('data-t'); } });
   run();
 } catch {
   document.body.classList.add('flat');

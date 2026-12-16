@@ -40,7 +40,10 @@ em { font-style: italic; color: var(--brass); }
 #hint { position: fixed; z-index: 3; right: clamp(16px, 4vw, 56px); bottom: 18px; max-width: 330px; text-align: right; font-size: .74rem; color: var(--muted); pointer-events: none; }
 body.reading #hint, body:not(.deep) #hint { display: none; }
 
-#hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 96px clamp(20px, 7vw, 120px) 48px; }
+#loading { position: absolute; left: 69%; top: 50%; transform: translate(-50%, -50%); font: italic 300 1.15rem var(--display); color: var(--brass); }
+@media (max-width: 860px) { #loading { left: 50%; top: 30%; } }
+body.flat #loading { display: none; }
+#hero { position: relative; min-height: 100vh;min-height: 100svh; display: flex; align-items: center; padding: 96px clamp(20px, 7vw, 120px) 48px; }
 .intro { max-width: 540px; display: grid; gap: 28px; }
 .after { display: grid; gap: 28px; justify-items: start; }
 .after > p:first-child { font-size: 1.1rem; color: #d5cdbf; max-width: 46ch; }
