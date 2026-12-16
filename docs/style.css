@@ -142,4 +142,5 @@ figcaption { font: italic 300 1.15rem var(--display); margin-bottom: 8px; }
   .console { padding: 20px; margin: 0 auto; }
   #grades { grid-template-columns: 1fr 1fr; }
 }
+@media (min-width: 861px) and (max-width: 1200px) { .intro, .chapter .panel, .console { max-width: 390px; } h1 { font-size: 4.4rem; } #loading { left: 72%; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

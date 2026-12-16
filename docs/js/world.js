@@ -191,7 +191,7 @@ export function createWorld(canvas, { onLabels, onStatus, onHover }) {
       else onHover(hit, aim);
       trial.update(lab, t, dt, portrait);
       trial.group.rotation.y = Math.sin(drag.x) * 0.55 + (reduced ? 0 : Math.sin(t * 0.17) * 0.07);
-      const dist = portrait ? 34 - lab * 2 : 22 + lab * 3;
+      const dist = portrait ? 34 - lab * 2 : (22 + lab * 3) * Math.max(1, 1.6 / (width / height)) ** 1.5;
       const lean = reduced || coarse ? 0 : 1;
       camera.position.set(Math.sin(s * 0.9) * 1.6 * (1 - lab) + look.x * 2.4 * lean, Math.sin(s * 1.7) * 0.7 + lab * 8.5 - look.y * 1.6 * lean, dist);
       camera.lookAt(0, lab * 0.8, 0);
