@@ -143,6 +143,7 @@ export function createWorld(canvas, { onLabels, onStatus, onHover, onScale }) {
   };
   addEventListener('pointerdown', e => {
     if (ui(e)) return;
+    document.body.classList.add('dragging');
     down = { x: e.clientX, y: e.clientY };
     aim = { x: e.clientX, y: e.clientY };
     const h = seek();
@@ -152,7 +153,7 @@ export function createWorld(canvas, { onLabels, onStatus, onHover, onScale }) {
       plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(normal), h.world);
     } else Object.assign(drag, { on: true, vx: 0, px: e.clientX, py: e.clientY });
   });
-  const let_go = () => { grabbed?.view.release(); grabbed = null; drag.on = false; };
+  const let_go = () => { document.body.classList.remove('dragging'); grabbed?.view.release(); grabbed = null; drag.on = false; };
   addEventListener('pointerup', e => {
     if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6) {
       aim = { x: e.clientX, y: e.clientY };

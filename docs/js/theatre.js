@@ -86,8 +86,8 @@ export async function theatre() {
     trpv1.setOpen(ease(p, 0.88, 1) * 0.45);
     const burst = Math.max(0, 1 - Math.abs(p - 0.23) / 0.035, 1 - Math.abs(p - 0.6) / 0.04);
     flash.visible = burst > 0;
-    flash.scale.setScalar(1 + burst * 3.5);
-    flash.material.opacity = burst * 0.6;
+    flash.scale.setScalar(1 + burst * 2.2);
+    flash.material.opacity = burst * 0.38;
     const next = p < 0.2 ? 0 : p < 0.36 ? 1 : p < 0.68 ? 2 : 3;
     if (next !== step) { step = next; dispatchEvent(new CustomEvent('step', { detail: step })); }
   };
