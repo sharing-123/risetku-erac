@@ -1,351 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paracetamol and Shivering</title>
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#060912;--ink:#eef2fb;--mute:#93a0bd;--blue:#58b4ff;--orange:#ff8d4d;--gold:#f0cd85;--line:rgba(255,255,255,.1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
-nav{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;backdrop-filter:blur(14px);background:linear-gradient(#060912cc,#06091200)}
-nav b{font:600 17px Fraunces,serif;letter-spacing:.04em}
-nav a{color:var(--mute);text-decoration:none;margin-left:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;transition:color .3s}
-nav a:hover{color:var(--gold)}
-main{position:relative;z-index:1}
-section{min-height:100vh;display:flex;align-items:center;padding:110px 6vw 60px}
-.panel{max-width:440px}
-.right{justify-content:flex-end}
-.kicker{color:var(--gold);font-size:12px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:18px}
-h1{font:300 clamp(44px,6.4vw,96px)/1.02 Fraunces,serif;letter-spacing:-.02em}
-h1 em{font-style:normal;font-weight:600;background:linear-gradient(100deg,var(--blue),var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 7s ease-in-out infinite alternate}
-@keyframes sheen{to{background-position:100% 0}}
-h2{font:300 clamp(30px,3.6vw,52px)/1.1 Fraunces,serif;margin-bottom:18px}
-p{color:var(--mute);font-weight:300}
-.glass{background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:22px;padding:34px;backdrop-filter:blur(16px);box-shadow:0 30px 80px #0008}
-.stats{display:flex;gap:34px;margin-top:26px;flex-wrap:wrap}
-.stat strong{display:block;font:600 40px/1 Fraunces,serif}
-.stat span{font-size:12px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
-.blue{color:var(--blue)}.orange{color:var(--orange)}.gold{color:var(--gold)}
-.btn{display:inline-block;margin:26px 12px 0 0;padding:13px 24px;border-radius:40px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;transition:transform .3s,box-shadow .3s,border-color .3s}
-.btn:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 36px #f0cd8533}
-.btn.solid{background:linear-gradient(100deg,var(--blue),#7f8cff);border:0;color:#04101f;font-weight:600}
-.legend{display:flex;gap:22px;margin-top:18px;font-size:13px;color:var(--mute);flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
-td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
-th{color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.refs{display:block;min-height:0}
-.refs ol{columns:2 420px;column-gap:44px;padding-left:20px;font-size:13px;color:var(--mute)}
-.refs li{break-inside:avoid;margin-bottom:10px}
-.refs a{color:var(--blue);text-decoration:none}
-footer{position:relative;z-index:1;padding:40px 6vw 60px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-.bar{position:fixed;left:0;top:0;height:2px;z-index:4;background:linear-gradient(90deg,var(--blue),var(--gold),var(--orange));width:0}
-.label{position:fixed;z-index:1;right:3vw;bottom:3vh;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-@media(max-width:760px){nav a{display:none}.panel{max-width:100%}section{align-items:flex-end}}
-body.capture nav,body.capture main,body.capture footer,body.capture .label,body.capture .bar{display:none}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paracetamol, taken apart</title>
+<meta name="description" content="A scroll through the molecules behind intravenous paracetamol and shivering during caesarean birth, with a replay of a 300-woman randomized trial.">
+<meta name="theme-color" content="#04100d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e6bf74'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+"gsap":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+"gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js",
+"gsap/SplitText":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/SplitText.js",
+"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.mjs"
+}}
+</script>
 </head>
 <body>
-<div class="bar" id="bar"></div>
-<canvas id="gl"></canvas>
-<div class="label" id="label">Paracetamol in three dimensions</div>
-<nav><b>Risetku</b><div><a href="#cohort">Cohort</a><a href="#grades">Grades</a><a href="#vitals">Vital signs</a><a href="#method">Method</a><a href="#references">References</a></div></nav>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<div id="tip" role="status" hidden></div>
+<p id="hint" data-t="alive"></p>
+<header id="top">
+  <a class="mark" href="#hero">Risetku</a>
+  <nav><a href="#trpv1"></a><a href="#lab"></a><a href="#results"></a><a href="#sources"></a></nav>
+  <div id="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="id">ID</button></div>
+</header>
+<ol id="ladder" aria-label="Scale ladder"></ol>
 <main>
-<section id="top"><div class="panel">
-<div class="kicker">Randomized trial · 300 women</div>
-<h1>Paracetamol and <em>shivering</em></h1>
-<p style="margin-top:22px">One gram given intravenously before spinal anesthesia, studied during elective cesarean delivery within an enhanced recovery pathway in Bandung, Indonesia.</p>
-<a class="btn solid" href="https://colab.research.google.com/github/sharing-123/risetku-erac/blob/main/erac.ipynb">Run in Google Colab</a>
-<a class="btn" href="https://github.com/sharing-123/risetku-erac">Source on GitHub</a>
-</div></section>
-
-<section id="cohort" class="right"><div class="panel glass">
-<div class="kicker">One sphere, one woman</div>
-<h2>Who shivered</h2>
-<p>Each sphere is a participant. The orange spheres tremble because shivering was recorded.</p>
-<div class="stats">
-<div class="stat"><strong class="blue" data-count="7.3" data-suffix="%">0</strong><span>Paracetamol, 11 of 150</span></div>
-<div class="stat"><strong class="orange" data-count="38.3" data-suffix="%">0</strong><span>Pathway alone, 57 of 149</span></div>
-</div>
-<div class="legend"><span><i style="background:#58b4ff"></i>No shivering, paracetamol</span><span><i style="background:#cdd6ea"></i>No shivering, control</span><span><i style="background:#ff8d4d"></i>Shivering</span><span><i style="background:#4a5268"></i>Score missing</span></div>
-</div></section>
-
-<section id="grades"><div class="panel glass">
-<div class="kicker">Wrench scale</div>
-<h2>How severe</h2>
-<p>The same 300 spheres stacked by highest recorded grade, in pairs with paracetamol on the left and control on the right.</p>
-<table><tr><th>Grade</th><th>Paracetamol</th><th>Control</th></tr>
-<tr><td>0</td><td class="blue">139</td><td>92</td></tr><tr><td>1</td><td class="blue">0</td><td>0</td></tr><tr><td>2</td><td class="blue">1</td><td class="orange">16</td></tr><tr><td>3</td><td class="blue">10</td><td class="orange">41</td></tr><tr><td>4</td><td class="blue">0</td><td>0</td></tr></table>
-<div class="stats"><div class="stat"><strong class="gold" data-count="0.19" data-decimals="2">0</strong><span>Risk ratio, 95% CI 0.10 to 0.35</span></div></div>
-</div></section>
-
-<section id="vitals" class="right"><div class="panel glass">
-<div class="kicker">Recorded values, descriptive only</div>
-<h2>Twenty time points</h2>
-<p>Mean systolic pressure, diastolic pressure and heart rate by group. Many series repeat across participants and the cause is unknown, so these ribbons cannot support a safety conclusion.</p>
-<div class="stats"><div class="stat"><strong class="gold" data-count="252">0</strong><span>women sharing an identical series</span></div></div>
-<div class="legend"><span><i style="background:#58b4ff"></i>Paracetamol</span><span><i style="background:#ff8d4d"></i>Control</span></div>
-</div></section>
-
-<section id="method"><div class="panel glass">
-<div class="kicker">Design</div>
-<h2>How the trial ran</h2>
-<table>
-<tr><th>Step</th><th>Detail</th></tr>
-<tr><td>Allocation</td><td>317 assessed, 300 randomized 1:1 with sealed envelopes</td></tr>
-<tr><td>Intervention</td><td>Paracetamol 1 g over 15 min, 30 min before spinal anesthesia</td></tr>
-<tr><td>Outcome</td><td>Wrench grade 1 or higher to recovery discharge</td></tr>
-<tr><td>Analysis</td><td>Risk ratio, Newcombe difference, Poisson and mixed models</td></tr>
-<tr><td>Limits</td><td>No placebo, no prospective registration, not peer reviewed</td></tr>
-</table>
-<a class="btn" href="https://github.com/sharing-123/risetku-erac/blob/main/assets/paracetamol.stl">Rotate the 3D molecule</a>
-</div></section>
-
-<section id="references" class="refs"><div class="glass"><div class="kicker">Open access literature, 2021 to 2026</div><h2>References</h2><ol id="list"></ol></div></section>
+  <section id="hero">
+    <div class="intro">
+      <h1 data-t="heroTitle">One gram, <em>taken apart</em></h1>
+      <div class="after">
+        <p data-t="heroBody"></p>
+        <p class="actions"><a class="button solid" href="#trpv1" data-t="heroStart"></a><a class="button" href="#lab" data-t="heroLab"></a></p>
+        <p class="source" data-t="heroNote"></p>
+      </div>
+    </div>
+  </section>
+  <div id="journey"></div>
+  <section id="lab">
+    <div class="panel console">
+      <h2 data-t="labTitle"></h2>
+      <p class="body" data-t="labBody"></p>
+      <label><span data-t="outcome"></span><select id="outcome"></select></label>
+      <label><span><span data-t="size"></span> <output id="sizeOut">150</output></span><input id="size" type="range" min="30" max="600" step="10" value="150"></label>
+      <div class="row"><label><span data-t="seed"></span><input id="seed" type="number" min="1" value="7"></label><button id="run" type="button" class="button solid" data-t="run"></button></div>
+      <div class="arms" aria-live="polite"><p class="arm"><b></b><output></output></p><p class="arm"><b></b><output></output></p></div>
+      <dl class="verdict"><div><dt data-t="rr"></dt><dd id="rr"></dd></div><div><dt data-t="band"></dt><dd id="band"></dd></div><div><dt data-t="observed"></dt><dd id="obs"></dd></div></dl>
+      <div id="hist"></div>
+      <p class="source" data-t="labNote"></p>
+    </div>
+  </section>
+  <div class="paper">
+    <section id="results">
+      <h2 data-t="resTitle"></h2><p class="body" data-t="resBody"></p>
+      <div id="grades"></div><p class="source" data-t="gradeCap"></p>
+      <h2 data-t="vitTitle"></h2><p class="body" data-t="vitBody"></p>
+      <div id="vitals"></div>
+      <h2 data-t="methodTitle"></h2><ul id="method"></ul>
+    </section>
+    <section id="sources">
+      <h2 data-t="refTitle"></h2>
+      <p class="actions"><a class="button" href="https://github.com/sharing-123/risetku-erac" data-t="code"></a><a class="button" href="https://colab.research.google.com/github/sharing-123/risetku-erac/blob/main/erac.ipynb" data-t="colab"></a></p>
+      <ol id="refs"></ol>
+    </section>
+  </div>
 </main>
-<footer>Preliminary results, not peer reviewed. They must not guide clinical practice. Only aggregate numbers are shown here and no patient records are distributed.</footer>
-
-<script type="module">
-import * as THREE from "three";
-import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
-import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
-import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
-import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
-import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
-import DATA from "./data.js";
-
-const list = document.getElementById("list");
-for (const [head, journal, year, doi] of DATA.refs) {
-  const item = document.createElement("li");
-  item.append(`${head} ${journal} ${year}. `);
-  const link = document.createElement("a");
-  link.href = `https://doi.org/${doi}`;
-  link.textContent = doi;
-  item.append(link);
-  list.append(item);
-}
-
-const params = new URLSearchParams(location.search);
-const forced = params.has("scene") ? Number(params.get("scene")) : null;
-if (forced !== null) document.body.classList.add("capture");
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canvas = document.getElementById("gl");
-const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: forced !== null});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x060912);
-scene.fog = new THREE.FogExp2(0x060912, 0.011);
-scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.55, 0.62);
-composer.addPass(bloom);
-composer.addPass(new OutputPass());
-
-const key = new THREE.DirectionalLight(0xffffff, 2.2);
-key.position.set(8, 14, 18);
-const rim = new THREE.PointLight(0x58b4ff, 260, 80);
-rim.position.set(-18, -6, 8);
-const warm = new THREE.PointLight(0xff8d4d, 220, 80);
-warm.position.set(18, 8, -6);
-scene.add(key, rim, warm);
-
-const COUNT = 300;
-let seed = 7;
-const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const tone = {blue: new THREE.Color(0x58b4ff), pale: new THREE.Color(0xcdd6ea), orange: new THREE.Color(0xff8d4d), grey: new THREE.Color(0x4a5268),
-  C: new THREE.Color(0x7385ad), N: new THREE.Color(0x4a86ff), O: new THREE.Color(0xff5f52), H: new THREE.Color(0xeef2fb), bond: new THREE.Color(0xf0cd85)};
-const formations = Array.from({length: 5}, () => Array.from({length: COUNT}, () => ({p: new THREE.Vector3(), c: new THREE.Color(), s: 1, jitter: 0})));
-const set = (f, i, x, y, z, c, s = 1, jitter = 0) => { const o = formations[f][i]; o.p.set(x, y, z); o.c.copy(c); o.s = s; o.jitter = jitter; };
-const onSphere = r => { const u = random() * 2 - 1, a = random() * Math.PI * 2, q = Math.sqrt(1 - u * u); return new THREE.Vector3(q * Math.cos(a), u, q * Math.sin(a)).multiplyScalar(r); };
-
-const SCALE = 3.1;
-const atoms = DATA.atoms.map(([element, p]) => ({element, p: new THREE.Vector3(...p).multiplyScalar(SCALE)}));
-const radius = {C: 1.05, N: 1.05, O: 1.0, H: 0.62};
-let used = 0;
-for (const atom of atoms) set(0, used++, atom.p.x, atom.p.y, atom.p.z, tone[atom.element], radius[atom.element] * 4.6);
-const perBond = 7;
-for (const [a, b] of DATA.bonds) for (let k = 1; k <= perBond; k++) {
-  const p = atoms[a].p.clone().lerp(atoms[b].p, k / (perBond + 1));
-  set(0, used++, p.x, p.y, p.z, tone.bond, 0.72);
-}
-while (used < COUNT) { const p = onSphere(17 + random() * 12); set(0, used++, p.x, p.y * 0.7, p.z - 8, random() < 0.5 ? tone.blue : tone.pale, 0.16 + random() * 0.22); }
-
-const women = [];
-for (let i = 0; i < 150; i++) women.push({arm: 0, grade: i < 139 ? 0 : i < 140 ? 2 : 3});
-for (let i = 0; i < 150; i++) women.push({arm: 1, grade: i < 92 ? 0 : i < 108 ? 2 : i < 149 ? 3 : -1});
-const colourOf = w => w.grade < 0 ? tone.grey : w.grade > 0 ? tone.orange : w.arm ? tone.pale : tone.blue;
-const order = [...Array(150).keys()].sort(() => random() - 0.5);
-women.forEach((w, i) => {
-  const slot = order[i % 150], col = slot % 10, row = Math.floor(slot / 10);
-  set(1, i, (w.arm ? 2.2 : -12.6) + col * 1.15, row * 1.15 - 8, 0, colourOf(w), 1.3, w.grade > 0 ? 0.2 : 0);
-});
-const stack = {};
-women.forEach((w, i) => {
-  const grade = Math.max(w.grade, 0), id = `${w.arm}-${grade}`, n = (stack[id] = (stack[id] ?? -1) + 1);
-  set(2, i, -12.4 + grade * 5.5 + w.arm * 2.35 + (n % 4) * 0.5 * 1.1, -9 + Math.floor(n / 8) * 0.8, (Math.floor(n / 4) % 2) * 0.6, colourOf(w), 0.9, w.grade > 0 ? 0.07 : 0);
-});
-
-const ranges = {sbp: [103, 128], dbp: [52, 65], hr: [83, 92]};
-const bands = {sbp: 5.2, dbp: -1.2, hr: -7.6};
-const curves = [];
-let node = 0;
-for (const variable of ["sbp", "dbp", "hr"]) for (const [arm, colour, depth] of [["Paracetamol", tone.blue, 2], ["Control", tone.orange, -2]]) {
-  const [low, high] = ranges[variable];
-  const points = DATA.series[variable][arm].map((value, t) => new THREE.Vector3(-12 + t * 1.26, bands[variable] + (value - low) / (high - low) * 5, depth));
-  points.forEach(p => set(3, node++, p.x, p.y, p.z, colour, 0.85));
-  curves.push({curve: new THREE.CatmullRomCurve3(points), colour});
-}
-while (node < COUNT) set(3, node++, (random() - 0.5) * 70, (random() - 0.5) * 42, -14 - random() * 26, random() < 0.5 ? tone.blue : tone.orange, 0.14 + random() * 0.2);
-
-for (let i = 0; i < COUNT; i++) {
-  const a = (i / COUNT) * Math.PI * 2, b = a * 17;
-  set(4, i, Math.cos(a) * (13 + Math.cos(b) * 2.4), Math.sin(a) * (13 + Math.cos(b) * 2.4), Math.sin(b) * 2.4, new THREE.Color().setHSL(0.58 - 0.5 * Math.abs(Math.sin(a)), 0.85, 0.62), 0.55);
-}
-
-const ball = new THREE.InstancedMesh(new THREE.SphereGeometry(0.36, 32, 24), new THREE.MeshPhysicalMaterial({roughness: 0.22, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.15}), COUNT);
-ball.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-ball.frustumCulled = false;
-const group = new THREE.Group();
-group.add(ball);
-scene.add(group);
-
-const tubes = curves.map(({curve, colour}) => {
-  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 240, 0.1, 10), new THREE.MeshBasicMaterial({color: colour, transparent: true, opacity: 0}));
-  group.add(mesh);
-  return mesh;
-});
-
-const dustCount = 2400, dustPositions = new Float32Array(dustCount * 3);
-for (let i = 0; i < dustCount; i++) dustPositions.set([(random() - 0.5) * 140, (random() - 0.5) * 90, -random() * 90 + 10], i * 3);
-const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(dustPositions, 3)),
-  new THREE.PointsMaterial({color: 0x8fb4ff, size: 0.11, transparent: true, opacity: 0.55, depthWrite: false}));
-scene.add(dust);
-
-function caption(text, x, y, z, scene3, tint = "#eef2fb", size = 1) {
-  const c = document.createElement("canvas");
-  c.width = 512; c.height = 128;
-  const g = c.getContext("2d");
-  g.font = "600 56px Inter, Segoe UI, sans-serif";
-  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = tint;
-  g.fillText(text, 256, 64);
-  const texture = new THREE.CanvasTexture(c);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map: texture, transparent: true, opacity: 0, depthTest: false}));
-  sprite.position.set(x, y, z);
-  sprite.scale.set(6.4 * size, 1.6 * size, 1);
-  group.add(sprite);
-  return {sprite, scene3};
-}
-const captions = [caption("Paracetamol", -7.4, 10.4, 0, 1, "#58b4ff"), caption("Pathway alone", 7.4, 10.4, 0, 1, "#ffb184")];
-for (let g = 0; g < 5; g++) captions.push(caption(`Grade ${g}`, -10.4 + g * 5.5, -10.6, 0, 2, "#f0cd85", 0.72));
-captions.push(caption("139 vs 92", -10.4, 6.6, 0, 2, "#eef2fb", 0.72), caption("1 vs 16", 0.6, -6.4, 0, 2, "#eef2fb", 0.72), caption("10 vs 41", 6.1, -2.6, 0, 2, "#eef2fb", 0.72), caption("0 vs 0", -4.9, -7.8, 0, 2, "#eef2fb", 0.6), caption("0 vs 0", 11.6, -7.8, 0, 2, "#eef2fb", 0.6));
-captions.push(caption("Systolic", -15.6, 7.8, 0, 3, "#eef2fb", 0.72), caption("Diastolic", -15.6, 1.4, 0, 3, "#eef2fb", 0.72), caption("Heart rate", -15.6, -5, 0, 3, "#eef2fb", 0.72));
-
-const views = [
-  {camera: [0, 0, 34], shift: 7.5, label: "Paracetamol in three dimensions"},
-  {camera: [0, 0, 38], shift: -8.5, label: "150 women per group"},
-  {camera: [-2, 3, 33], shift: 7.5, label: "Highest recorded Wrench grade"},
-  {camera: [3, 3, 40], shift: -9, label: "Mean recorded values, T1 to T20"},
-  {camera: [0, 0, 40], shift: 7, label: "Risetku"},
-];
-const ids = ["top", "cohort", "grades", "vitals", "method"];
-const mouse = new THREE.Vector2();
-addEventListener("pointermove", e => mouse.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5));
-
-let width = 0, height = 0;
-function resize() {
-  if (innerWidth === width && innerHeight === height) return;
-  width = innerWidth; height = innerHeight;
-  renderer.setSize(width, height, false);
-  composer.setSize(width, height);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-}
-
-function stage() {
-  if (forced !== null) return forced;
-  const tops = ids.map(id => document.getElementById(id).offsetTop);
-  const y = scrollY;
-  for (let i = tops.length - 2; i >= 0; i--) if (y >= tops[i]) return i + THREE.MathUtils.smoothstep((y - tops[i]) / (tops[i + 1] - tops[i]), 0.15, 0.9);
-  return 0;
-}
-
-const dummy = new THREE.Object3D(), colour = new THREE.Color(), eye = new THREE.Vector3();
-let smooth = forced ?? 0;
-function draw(time) {
-  resize();
-  smooth += (stage() - smooth) * (forced !== null ? 1 : 0.08);
-  const from = Math.min(Math.floor(smooth), 4), to = Math.min(from + 1, 4), mix = smooth - from;
-  const narrow = width < 900;
-  const spin = from === 0 && !calm ? 1 - mix : 0;
-  const turn = forced !== null ? time * Math.PI * 2 : time * 0.35;
-  for (let i = 0; i < COUNT; i++) {
-    const a = formations[from][i], b = formations[to][i];
-    const delay = (i % 60) / 200;
-    const t = THREE.MathUtils.smoothstep(mix, delay, 0.7 + delay);
-    dummy.position.lerpVectors(a.p, b.p, t);
-    dummy.position.z += Math.sin(t * Math.PI) * ((i % 9) - 4) * 0.9;
-    const shake = calm ? 0 : THREE.MathUtils.lerp(a.jitter, b.jitter, t);
-    if (shake) {
-      const phase = forced !== null ? time * Math.PI * 2 * 14 : time * 34;
-      dummy.position.x += Math.sin(phase + i) * shake;
-      dummy.position.y += Math.cos(phase * 1.3 + i * 2) * shake * 0.6;
-    }
-    dummy.scale.setScalar(THREE.MathUtils.lerp(a.s, b.s, t));
-    dummy.updateMatrix();
-    ball.setMatrixAt(i, dummy.matrix);
-    ball.setColorAt(i, colour.lerpColors(a.c, b.c, t));
-  }
-  ball.instanceMatrix.needsUpdate = true;
-  ball.instanceColor.needsUpdate = true;
-  const ribbons = THREE.MathUtils.clamp(1 - Math.abs(smooth - 3) * 1.8, 0, 1);
-  tubes.forEach(m => m.material.opacity = ribbons);
-  captions.forEach(c => c.sprite.material.opacity = THREE.MathUtils.clamp(1 - Math.abs(smooth - c.scene3) * 2.2, 0, 1));
-  const swing = forced !== null ? Math.sin(turn) : Math.sin(time * 0.25);
-  group.rotation.y = spin ? Math.sin(turn) * 0.75 * spin : swing * (smooth > 3.5 ? 0.35 : 0.16);
-  group.rotation.x = spin ? Math.sin(turn * (forced !== null ? 1 : 0.7)) * 0.18 * spin : 0;
-  group.rotation.z = smooth > 3.5 ? (forced !== null ? swing * 0.2 : time * 0.08) : 0;
-  eye.lerpVectors(new THREE.Vector3(...views[from].camera), new THREE.Vector3(...views[to].camera), mix);
-  if (narrow) eye.z *= 1.55;
-  camera.position.set(eye.x + mouse.x * 3, eye.y - mouse.y * 2, eye.z);
-  camera.lookAt(0, 0, 0);
-  const shift = narrow || forced !== null ? 0 : THREE.MathUtils.lerp(views[from].shift, views[to].shift, mix);
-  const perUnit = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * eye.z);
-  camera.setViewOffset(width, height, -shift * perUnit, 0, width, height);
-  dust.rotation.y = Math.sin(forced !== null ? turn : time * 0.05) * 0.06;
-  document.getElementById("label").textContent = views[Math.round(smooth)].label;
-  composer.render();
-}
-
-window.renderFrame = draw;
-if (forced === null) renderer.setAnimationLoop(ms => draw(ms / 1000));
-else draw(0);
-window.ready = true;
-
-const bar = document.getElementById("bar");
-addEventListener("scroll", () => bar.style.width = `${100 * scrollY / (document.body.scrollHeight - innerHeight)}%`, {passive: true});
-const counter = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (!entry.isIntersecting) return;
-  counter.unobserve(entry.target);
-  const el = entry.target, end = Number(el.dataset.count), digits = Number(el.dataset.decimals ?? (String(end).includes(".") ? 1 : 0)), start = performance.now();
-  const step = now => {
-    const k = Math.min((now - start) / 1400, 1);
-    el.textContent = (end * (1 - Math.pow(1 - k, 3))).toFixed(digits) + (el.dataset.suffix ?? "");
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}), {threshold: 0.6});
-document.querySelectorAll("[data-count]").forEach(el => counter.observe(el));
-</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

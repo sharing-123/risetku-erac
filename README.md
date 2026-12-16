@@ -1,5 +1,5 @@
 <p align="center"><a href="https://sharing-123.github.io/risetku-erac/"><img src="assets/webgl_hero.webp" width="100%" alt="WebGL model of paracetamol built from 300 spheres"></a></p>
-<p align="center"><sub><strong><a href="https://sharing-123.github.io/risetku-erac/">Enter the interactive 3D experience</a></strong> · the spheres reshape as you scroll</sub></p>
+<p align="center"><sub><strong><a href="https://sharing-123.github.io/risetku-erac/">Enter the interactive 3D experience</a></strong> · walk from the TRPV1 channel down to single atoms, watch the molecules react, and replay the trial</sub></p>
 
 <p align="center">
   <a href="https://sharing-123.github.io/risetku-erac/"><img src="https://img.shields.io/badge/Live_3D-WebGL_experience-58b4ff?style=for-the-badge&labelColor=0b1220" alt="Live 3D WebGL experience"></a>
@@ -46,7 +46,7 @@
 
 <p align="center"><img src="assets/stats.svg" width="100%" alt="300 women, 7.3% against 38.3%, risk ratio 0.19"></p>
 
-<p align="center"><a href="https://sharing-123.github.io/risetku-erac/#cohort"><img src="assets/webgl_cohort.webp" width="100%" alt="One sphere per woman, shivering spheres tremble in orange"></a></p>
+<p align="center"><a href="https://sharing-123.github.io/risetku-erac/#lab"><img src="assets/webgl_cohort.webp" width="100%" alt="One sphere per woman, shivering spheres tremble in orange"></a></p>
 <p align="center"><sub><em>One sphere per woman. Orange spheres recorded shivering.</em></sub></p>
 
 <p align="center"><a href="https://sharing-123.github.io/risetku-erac/#grades"><img src="assets/webgl_grades.webp" width="100%" alt="Spheres stacked by Wrench grade"></a></p>
